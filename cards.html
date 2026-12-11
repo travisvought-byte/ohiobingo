@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Printable Large-Print Bingo Cards | Ohio Bingo</title>
+<meta name="description" content="Print free large-print bingo cards for senior centers, nursing homes, churches and families: 1 to 200 cards, one, two or four to a page, big bold numbers, plus a caller's sheet. No sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ohio Bingo">
+<meta property="og:title" content="Free printable large-print bingo cards">
+<meta property="og:description" content="Print free large-print bingo cards for senior centers, nursing homes, churches and families: 1 to 200 cards, one, two or four to a page, big bold numbers, plus a caller's sheet. No sign-up.">
+<link rel="canonical" href="https://www.ohiobingo.org/cards.html">
+<link rel="stylesheet" href="/site.css?v=7">
+<link rel="stylesheet" href="/hall-tools.css?v=2">
+<link rel="stylesheet" href="/seniors.css?v=1">
+<script src="/count.js" async></script><meta property="og:url" content="https://www.ohiobingo.org/cards.html">
+<meta property="og:image" content="https://raw.githubusercontent.com/travisvought-byte/ohiobingo/main/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ohio Bingo: Find a game. Fill a hall. Fund a cause. ohiobingo.org">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="bigtools">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="brandball" aria-hidden="true">B</span>Ohio Bingo <span class="by">by Veteran Home Guardians</span></a>
+  <nav aria-label="Main">
+    <a href="https://www.findbingo.org/ohio/">Find a Game</a>
+    <a href="/players.html">Players</a>
+    <a href="/halls.html">Halls</a>
+    <a href="/distributors.html">Distributors</a>
+    <a href="/map.html">Map</a>
+    <a href="/law.html">Ohio Law</a>
+    <a href="/advocacy.html">Change the Law</a>
+    <a href="/contact.html">Contact</a>
+    <a class="btn small" href="/visit.html">Work with us</a>
+  </nav>
+</header>
+<main id="main">
+<nav class="crumbs noprint" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/seniors.html">Senior centers and small groups</a></li><li><span aria-current="page">Printable bingo cards</span></li></ol></nav>
+<section class="hero compact noprint">
+  <p class="eyebrow">Free tool</p>
+  <h1>Free large-print bingo cards</h1>
+  <p class="lead">Big, bold numbers and thick lines, made for older eyes. Print as many as you need, then call the game with our <a href="/caller.html">free bingo caller</a>.</p>
+  <p class="fine">Free. No sign-up. Nothing you type leaves this browser. Every card is different, and each one has a card number and a game code so the caller can check it.</p>
+</section>
+
+<section class="noprint" aria-labelledby="makehead">
+  <h2 id="makehead">Make your cards</h2>
+  <form class="panel makecards" id="makecards" novalidate>
+    <div class="setting">
+      <label for="c-title">Title on each card (optional)</label>
+      <input id="c-title" type="text" maxlength="60" autocomplete="off" aria-describedby="c-titlehint">
+      <p class="hint" id="c-titlehint">For example: Maple Grove Thursday Bingo.</p>
+    </div>
+    <div class="setrow">
+      <div class="setting">
+        <label for="c-count">How many cards</label>
+        <input id="c-count" type="number" inputmode="numeric" min="1" max="200" step="1" value="20" aria-describedby="c-counthint">
+        <p class="hint" id="c-counthint">1 to 200.</p>
+      </div>
+      <div class="setting">
+        <label for="c-first">First card number</label>
+        <input id="c-first" type="number" inputmode="numeric" min="1" max="9999" step="1" value="1" aria-describedby="c-firsthint">
+        <p class="hint" id="c-firsthint">Printing more for the same game later? Start after your last card.</p>
+      </div>
+    </div>
+    <fieldset class="tf choice">
+      <legend>Cards on each page</legend>
+      <label class="chk big"><input type="radio" name="per" value="1"> 1 card: the biggest numbers</label>
+      <label class="chk big"><input type="radio" name="per" value="2" checked> 2 cards: large print</label>
+      <label class="chk big"><input type="radio" name="per" value="4"> 4 cards: standard size</label>
+    </fieldset>
+    <fieldset class="tf choice">
+      <legend>Number size</legend>
+      <label class="chk big"><input type="radio" name="size" value="large" checked> Large</label>
+      <label class="chk big"><input type="radio" name="size" value="xl"> Extra large</label>
+    </fieldset>
+    <div class="setting">
+      <label for="c-code">Game code</label>
+      <div class="coderow">
+        <input id="c-code" type="text" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="c-codehint c-codeerr">
+        <button type="button" class="btn ghost big" id="c-newcode">Make a new code</button>
+      </div>
+      <p class="hint" id="c-codehint">The same code and card number always make the same card, so keep the code to print more later. It is printed on every card. This browser remembers it.</p>
+      <p class="codemsg" id="c-codeerr" aria-live="polite"></p>
+    </div>
+    <div class="bigrow">
+      <button type="button" class="btn huge go" id="p-cards">Print the cards</button>
+    </div>
+    <div class="bigrow">
+      <button type="button" class="btn ghost big" id="p-callsheet">Print the caller's sheet</button>
+      <button type="button" class="btn ghost big" id="p-order">Print a blank numbers-called sheet</button>
+    </div>
+    <p class="hint">Printing tip: choose US Letter paper and "Fit to page" or 100% size. Turn off headers and footers in the print box for the cleanest cards.</p>
+  </form>
+</section>
+
+<section class="noprint" aria-labelledby="stafhead">
+  <h2 id="stafhead">For activity staff</h2>
+  <ul class="iconlist">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Print on card stock and the cards last for months.</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="12" r="3"/><circle cx="9" cy="17" r="3"/></svg><span>Reuse them with chips, buttons or pennies instead of a dauber.</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 6l3 3"/></svg><span>Or slip each card into a sheet protector and mark it with a dry-erase marker. It wipes clean.</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 11V6a2 2 0 0 1 4 0v5M11 10V4a2 2 0 0 1 4 0v6M15 9V6a2 2 0 0 1 4 0v8a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-2-4a2 2 0 0 1 3-2l1 2"/></svg><span>Chips and dry-erase markers are easier than a dauber for people with arthritis or a tremor.</span></li>
+  </ul>
+</section>
+
+<section aria-labelledby="prevhead" class="printcards">
+  <h2 id="prevhead" class="noprint">Your cards</h2>
+  <p class="noprint" id="summary" aria-live="polite"></p>
+  <div class="sheets" id="sheets"></div>
+</section>
+
+<section aria-labelledby="cshead" class="printcallsheet">
+  <h2 id="cshead" class="noprint">The caller's sheet</h2>
+  <p class="noprint">All 75 numbers by column. Cross each one off as you call it, so you can check a winning card. Not needed if you use the <a href="/caller.html">free caller</a>, which keeps the board for you.</p>
+  <div class="sheet plainsheet" id="callsheet"></div>
+</section>
+
+<section aria-labelledby="ordhead" class="printorder">
+  <h2 id="ordhead" class="noprint">Blank numbers-called sheet</h2>
+  <p class="noprint">75 numbered boxes. Write each call in the next box, in order. Handy for checking a winner, or for a helper who keeps track for the caller.</p>
+  <div class="sheet plainsheet" id="ordersheet"></div>
+</section>
+</main>
+<footer>
+  <p class="footnav"><a href="https://www.findbingo.org/ohio/">Find a game</a> · <a href="/players.html">Players</a> · <a href="/halls.html">Halls</a> · <a href="/distributors.html">Distributors</a> · <a href="/causes.html">Causes</a> · <a href="/advocacy.html">Change the law</a> · <a href="/law.html">Ohio law</a></p>
+  <p><a href="/claim.html">Run a game? Claim your free listing or send a flyer</a></p>
+  <p><strong>Ohio Bingo</strong> is a program of Veteran Home Guardians, a 501(c)(3) nonprofit. EIN 33-4637180.</p>
+  <p>Giving Tuesday is December 1: <a href="https://www.zeffy.com/en-US/donation-form/giving-tuesday-no-veteran-left-isolated">give to Veteran Home Guardians</a>.</p>
+  <p>Marengo, Ohio · <a href="tel:6146236330">614-623-6330</a> · <a href="mailto:travis@vethomeguard.org">travis@vethomeguard.org</a></p>
+  <p>Free from Veteran Home Guardians. Questions about your license: Ohio Attorney General's Charitable Law Section, <a href="tel:8002820515">800-282-0515</a>.</p>
+  <p class="fine">We list and promote games; we do not conduct bingo. Charitable bingo in Ohio is licensed by the Ohio Attorney General. Nothing on this site is legal advice.</p>
+</footer>
+<script src="/site.js"></script>
+<script src="/bingocards.js"></script>
+<script src="/cards.js"></script>
+</body>
+</html>

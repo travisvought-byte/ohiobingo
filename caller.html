@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Bingo Caller for Senior Centers and Small Groups | Ohio Bingo</title>
+<meta name="description" content="Free bingo caller for a room: big numbers you can read from across the room, calls read aloud, automatic or one at a time, a full board and a card checker. Works in any browser. No sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ohio Bingo">
+<meta property="og:title" content="Free bingo caller for senior centers and small groups">
+<meta property="og:description" content="Free bingo caller for a room: big numbers you can read from across the room, calls read aloud, automatic or one at a time, a full board and a card checker. Works in any browser. No sign-up.">
+<link rel="canonical" href="https://www.ohiobingo.org/caller.html">
+<link rel="stylesheet" href="/site.css?v=7">
+<link rel="stylesheet" href="/hall-tools.css?v=2">
+<link rel="stylesheet" href="/seniors.css?v=1">
+<script src="/count.js" async></script><meta property="og:url" content="https://www.ohiobingo.org/caller.html">
+<meta property="og:image" content="https://raw.githubusercontent.com/travisvought-byte/ohiobingo/main/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ohio Bingo: Find a game. Fill a hall. Fund a cause. ohiobingo.org">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="bigtools">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="brandball" aria-hidden="true">B</span>Ohio Bingo <span class="by">by Veteran Home Guardians</span></a>
+  <nav aria-label="Main">
+    <a href="https://www.findbingo.org/ohio/">Find a Game</a>
+    <a href="/players.html">Players</a>
+    <a href="/halls.html">Halls</a>
+    <a href="/distributors.html">Distributors</a>
+    <a href="/map.html">Map</a>
+    <a href="/law.html">Ohio Law</a>
+    <a href="/advocacy.html">Change the Law</a>
+    <a href="/contact.html">Contact</a>
+    <a class="btn small" href="/visit.html">Work with us</a>
+  </nav>
+</header>
+<main id="main">
+<nav class="crumbs noprint" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/seniors.html">Senior centers and small groups</a></li><li><span aria-current="page">Bingo caller</span></li></ol></nav>
+<section class="hero compact">
+  <p class="eyebrow">Free tool</p>
+  <h1>Free bingo caller</h1>
+  <p class="lead">Put this page on a TV, a laptop or a tablet at the front of the room. It picks every ball at random, shows it big, and reads it out loud.</p>
+  <p class="fine">Free. No sign-up. Nothing is sent anywhere: the game stays in this browser, so a refresh will not lose it. Need cards? <a href="/cards.html">Print free large-print cards</a>.</p>
+</section>
+
+<section class="callerapp" aria-labelledby="nowhead">
+  <h2 id="nowhead" class="sr">The game</h2>
+  <div class="nowpanel" id="nowpanel">
+    <p class="nowlabel" id="nowlabel">Now calling</p>
+    <p class="nowcall" id="now" aria-describedby="nowlabel">Ready</p>
+    <p class="nowmeta"><span id="count">0 of 75 called</span> <span aria-hidden="true">·</span> <span id="nowpattern">Pattern: Any line</span></p>
+    <div class="prevwrap">
+      <h3 class="prevhead" id="prevhead">The 5 calls before this one</h3>
+      <ol class="prev" id="prev" aria-labelledby="prevhead"></ol>
+    </div>
+    <p class="sr" aria-live="polite" aria-atomic="true" id="live"></p>
+  </div>
+
+  <div class="panel controls">
+    <div class="bigrow" role="group" aria-label="Calling">
+      <button type="button" class="btn huge go" id="run" aria-keyshortcuts="P">Start calling</button>
+      <button type="button" class="btn huge" id="next" aria-keyshortcuts="Space">Call next ball</button>
+    </div>
+    <div class="bigrow" role="group" aria-label="Fix or restart">
+      <button type="button" class="btn ghost big" id="undo">Undo last call</button>
+      <button type="button" class="btn ghost big danger" id="newgame">New game</button>
+      <button type="button" class="btn ghost big" id="full" hidden>Full screen</button>
+    </div>
+    <div class="confirmbox" id="confirm" hidden tabindex="-1" role="group" aria-labelledby="confirmq">
+      <p id="confirmq"><strong>Start a new game?</strong> This clears every number called so far.</p>
+      <div class="bigrow">
+        <button type="button" class="btn big danger-solid" id="confirm-yes">Yes, start over</button>
+        <button type="button" class="btn ghost big" id="confirm-no">No, keep this game</button>
+      </div>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+
+    <div class="setting">
+      <label for="speed">Seconds between calls when calling by itself: <output id="speedout" for="speed">12</output></label>
+      <input type="range" id="speed" min="5" max="30" step="1" value="12" aria-describedby="speedhint">
+      <p class="hint" id="speedhint">Slow is kind. 12 seconds or more gives everyone time to find the number and dab it.</p>
+    </div>
+
+    <fieldset class="tf voice">
+      <legend><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Voice</legend>
+      <p class="hint" id="nospeech" hidden>This browser can't read the calls out loud. Everything else still works: read each call from the screen, or try Chrome, Edge or Safari.</p>
+      <label class="chk big"><input type="checkbox" id="voice" checked> Read each call out loud</label>
+      <label class="chk big"><input type="checkbox" id="twice" checked> Say each call twice, like "B 7 … B 7"</label>
+      <div class="setting">
+        <label for="voicepick">Voice</label>
+        <select id="voicepick"><option value="">This device's usual voice</option></select>
+      </div>
+      <div class="setting">
+        <label for="rate">Speaking speed: <output id="rateout" for="rate">Slower</output></label>
+        <input type="range" id="rate" min="0.6" max="1.2" step="0.05" value="0.85">
+      </div>
+      <button type="button" class="btn ghost big" id="testvoice">Test the voice</button>
+      <p class="hint">Turn the device's volume up, or plug it into a speaker or the room's sound system.</p>
+    </fieldset>
+
+    <p class="keys"><strong>Keyboard:</strong> <kbd>Space</kbd> calls the next ball. <kbd>P</kbd> starts or pauses calling.</p>
+  </div>
+</section>
+
+<section aria-labelledby="boardhead">
+  <h2 id="boardhead">The board</h2>
+  <p>Every number called so far is filled in. The newest one has a thick gold ring.</p>
+  <div class="boardwrap" role="region" aria-labelledby="boardhead" tabindex="0">
+    <table class="board" id="board"><caption class="sr">All 75 bingo numbers. Called numbers are marked "called".</caption><tbody></tbody></table>
+  </div>
+</section>
+
+<section aria-labelledby="pathead">
+  <h2 id="pathead">This game's pattern</h2>
+  <div class="patrow">
+    <div class="setting">
+      <label for="pattern">Pattern to win</label>
+      <select id="pattern"></select>
+      <p class="patsay" id="patsay"></p>
+    </div>
+    <div class="patpic" id="patpic" role="img"></div>
+  </div>
+  <p class="hint">The pattern is for you and your players. Announce it before each game. The card checker below uses it.</p>
+</section>
+
+<section aria-labelledby="checkhead">
+  <h2 id="checkhead">Check a card</h2>
+  <p>Someone called bingo? Check their card against the numbers called. Use the game code and card number printed at the bottom of cards from our <a href="/cards.html">free card maker</a>, or type the card's numbers.</p>
+  <div class="toolgrid">
+    <form class="panel" id="checkcode" novalidate>
+      <h3>Printed from this site</h3>
+      <div class="setting">
+        <label for="ck-code">Game code</label>
+        <input id="ck-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" aria-describedby="ck-codehint">
+        <p class="hint" id="ck-codehint">At the bottom of every card, for example KMT7QA.</p>
+      </div>
+      <div class="setting">
+        <label for="ck-num">Card number</label>
+        <input id="ck-num" type="number" inputmode="numeric" min="1" max="9999" step="1">
+      </div>
+      <button type="submit" class="btn big">Check this card</button>
+    </form>
+    <form class="panel" id="checknums" novalidate>
+      <h3>Any other card</h3>
+      <div class="setting">
+        <label for="ck-nums">The card's 24 numbers</label>
+        <textarea id="ck-nums" rows="4" aria-describedby="ck-numshint"></textarea>
+        <p class="hint" id="ck-numshint">Type them going down each column, B column first, and skip the free space. Across each row from the top works too. Spaces or commas between numbers.</p>
+      </div>
+      <button type="submit" class="btn big">Check these numbers</button>
+    </form>
+  </div>
+  <div class="checkresult" id="checkresult" aria-live="polite"></div>
+</section>
+
+<section class="noprint" aria-labelledby="tipshead">
+  <h2 id="tipshead">Calling tips</h2>
+  <ul class="checklist">
+    <li>Announce the pattern before each game, and point to a picture of it.</li>
+    <li>Pause calling (press <kbd>P</kbd>) any time someone needs a moment. Nobody loses their place.</li>
+    <li>Called by mistake? <strong>Undo last call</strong> puts that ball back.</li>
+    <li>More ideas for players with poor eyesight, hearing or hands: <a href="/seniors.html#tips">running a good game for older players</a>.</li>
+  </ul>
+</section>
+</main>
+<footer>
+  <p class="footnav"><a href="https://www.findbingo.org/ohio/">Find a game</a> · <a href="/players.html">Players</a> · <a href="/halls.html">Halls</a> · <a href="/distributors.html">Distributors</a> · <a href="/causes.html">Causes</a> · <a href="/advocacy.html">Change the law</a> · <a href="/law.html">Ohio law</a></p>
+  <p><a href="/claim.html">Run a game? Claim your free listing or send a flyer</a></p>
+  <p><strong>Ohio Bingo</strong> is a program of Veteran Home Guardians, a 501(c)(3) nonprofit. EIN 33-4637180.</p>
+  <p>Giving Tuesday is December 1: <a href="https://www.zeffy.com/en-US/donation-form/giving-tuesday-no-veteran-left-isolated">give to Veteran Home Guardians</a>.</p>
+  <p>Marengo, Ohio · <a href="tel:6146236330">614-623-6330</a> · <a href="mailto:travis@vethomeguard.org">travis@vethomeguard.org</a></p>
+  <p>Free from Veteran Home Guardians. Questions about your license: Ohio Attorney General's Charitable Law Section, <a href="tel:8002820515">800-282-0515</a>.</p>
+  <p class="fine">We list and promote games; we do not conduct bingo. Charitable bingo in Ohio is licensed by the Ohio Attorney General. Nothing on this site is legal advice.</p>
+</footer>
+<script src="/site.js"></script>
+<script src="/bingocards.js"></script>
+<script src="/caller.js"></script>
+</body>
+</html>
