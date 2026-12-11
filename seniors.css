@@ -48,11 +48,11 @@ kbd { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 
 /* Caller: the big display */
 .callerapp { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 24px; align-items: start; padding-top: 24px; }
 @media (max-width: 960px) { .callerapp { grid-template-columns: 1fr; } }
-.nowpanel { background: #0d2138; color: #fff; border-radius: 12px; padding: 24px 20px 22px; text-align: center; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.nowpanel { container-type: inline-size; overflow: hidden; background: #0d2138; color: #fff; border-radius: 12px; padding: 24px 20px 22px; text-align: center; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
 .nowlabel { margin: 0; font-size: 1.4rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: #f3d48a; }
-.nowcall { margin: 4px 0 8px; font-size: clamp(4.5rem, 17vw, 12.5rem); font-weight: 900; line-height: 1.02; letter-spacing: 0.02em; white-space: nowrap; }
+.nowcall { margin: 4px 0 8px; font-size: clamp(4.5rem, 17vw, 12.5rem); font-size: clamp(4rem, 30cqw, 12.5rem); font-weight: 900; line-height: 1.02; letter-spacing: 0.02em; white-space: nowrap; }
 .nowcall .nl { color: #f3d48a; }
-.nowcall.idle { font-size: clamp(3rem, 9vw, 6rem); padding: 0.3em 0; }
+.nowcall.idle { font-size: clamp(3rem, 9vw, 6rem); font-size: clamp(2.6rem, 18cqw, 6rem); padding: 0.3em 0; }
 .nowmeta { margin: 0 0 18px; font-size: 1.35rem; font-weight: 600; }
 .prevhead { color: #fff; font-family: inherit; font-size: 1.15rem; font-weight: 700; margin: 0 0 10px; }
 .prev { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
