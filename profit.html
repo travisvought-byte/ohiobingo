@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bingo Hall Profit Calculator | Ohio Bingo</title>
+<meta name="description" content="Free calculator for Ohio charitable bingo halls: plug in attendance, sales, prizes, rent and supplies and see gross, net and what is left for your cause per session, month and year. Works on a phone. Free spreadsheet version too.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ohio Bingo">
+<meta property="og:title" content="Bingo hall profit calculator">
+<meta property="og:description" content="Free calculator for Ohio charitable bingo halls: plug in attendance, sales, prizes, rent and supplies and see gross, net and what is left for your cause per session, month and year. Works on a phone. Free spreadsheet version too.">
+<link rel="canonical" href="https://www.ohiobingo.org/profit.html">
+<link rel="stylesheet" href="/site.css?v=7">
+<link rel="stylesheet" href="/hall-tools.css?v=1">
+<script src="/count.js" async></script><meta property="og:url" content="https://www.ohiobingo.org/profit.html">
+<meta property="og:image" content="https://raw.githubusercontent.com/travisvought-byte/ohiobingo/main/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ohio Bingo: Find a game. Fill a hall. Fund a cause. ohiobingo.org">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="brandball" aria-hidden="true">B</span>Ohio Bingo <span class="by">by Veteran Home Guardians</span></a>
+  <nav aria-label="Main">
+    <a href="https://www.findbingo.org/ohio/">Find a Game</a>
+    <a href="/players.html">Players</a>
+    <a href="/halls.html" aria-current="page">Halls</a>
+    <a href="/distributors.html">Distributors</a>
+    <a href="/map.html">Map</a>
+    <a href="/law.html">Ohio Law</a>
+    <a href="/advocacy.html">Change the Law</a>
+    <a href="/contact.html">Contact</a>
+    <a class="btn small" href="/visit.html">Work with us</a>
+  </nav>
+</header>
+<main id="main">
+<nav class="crumbs noprint" aria-label="Breadcrumb"><ol><li><a href="/halls.html">For halls</a></li><li><a href="/tools.html">Free hall tools</a></li><li><span aria-current="page">Profit calculator</span></li></ol></nav>
+<section class="hero noprint">
+  <p class="eyebrow">Free hall tool</p>
+  <h1>Bingo hall profit calculator</h1>
+  <p class="lead">Plug in a typical session. See what you take in, what goes back as prizes, what the night costs and what is left for your cause, per session, per month and per year.</p>
+  <p class="fine">The numbers already filled in are a made-up sample hall. Everything you type stays in this browser. Nothing is sent to us or anyone else. Prefer a spreadsheet? <a href="/bingo-profit-calculator.xlsx">Download the Excel version</a> (also opens in Google Sheets and LibreOffice).</p>
+</section>
+
+<section aria-labelledby="toolhead">
+  <h2 id="toolhead" class="sr">Your numbers</h2>
+  <div class="toolgrid">
+    <form id="pc" class="panel" novalidate>
+      <h2>A typical session</h2>
+      <fieldset class="tf">
+        <legend><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M10 21v-6h4v6"/></svg>Your hall</legend>
+        <div class="fld wide"><label for="f-kind">Kind of organization</label>
+          <select id="f-kind" name="kind" aria-describedby="h-kind">
+            <option value="vfs">Veteran's, fraternal or sporting organization</option>
+            <option value="other">Church, school, fire department or other charity</option>
+          </select><p class="hint" id="h-kind">Veteran's, fraternal and sporting organizations must give part of their instant bingo profit to outside charities. The calculator estimates it.</p></div>
+        <div class="fld wide"><label for="f-lessor">Who owns the hall?</label>
+          <select id="f-lessor" name="lessor">
+            <option value="own">We own it or use it free</option>
+            <option value="charity">We rent from another charity</option>
+            <option value="other">We rent from a business or person</option>
+          </select></div>
+        <div class="fld"><label for="f-sessions">Sessions a week</label><input id="f-sessions" name="sessions" type="number" inputmode="decimal" min="0" step="1" aria-describedby="h-sessions"><p class="hint" id="h-sessions">Ohio allows at most 3 per organization in any 7 days.</p></div>
+        <div class="fld"><label for="f-weeks">Weeks a year you play</label><input id="f-weeks" name="weeks" type="number" inputmode="decimal" min="0" step="1" aria-describedby="h-weeks"><p class="hint" id="h-weeks">52 if you never skip a week.</p></div>
+      </fieldset>
+      <fieldset class="tf">
+        <legend><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15 15c3 0 6 1.5 6 4.5"/></svg>Players and bingo sales</legend>
+        <div class="fld"><label for="f-players">Players a session</label><input id="f-players" name="players" type="number" inputmode="decimal" min="0" step="1" aria-describedby="h-players"><p class="hint" id="h-players">Count everyone who buys a pack.</p></div>
+        <div class="fld"><label for="f-spend">Average bingo spend per player</label><span class="money"><input id="f-spend" name="spend" type="number" inputmode="decimal" min="0" step="0.01" aria-describedby="h-spend"></span><p class="hint" id="h-spend">Packs, extra cards, specials and daubers sold as paper. Not instant tickets.</p></div>
+        <div class="fld"><label for="f-tprizes">Bingo prizes paid a session</label><span class="money"><input id="f-tprizes" name="tprizes" type="number" inputmode="decimal" min="0" step="1" aria-describedby="h-tprizes"></span><p class="hint" id="h-tprizes">Cash and merchandise on all regular games and specials. Ohio caps this at $6,000.</p></div>
+      </fieldset>
+      <fieldset class="tf">
+        <legend><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Instant bingo (pull-tabs)</legend>
+        <div class="fld"><label for="f-isales">Instant ticket sales a session</label><span class="money"><input id="f-isales" name="isales" type="number" inputmode="decimal" min="0" step="1" aria-describedby="h-isales"></span><p class="hint" id="h-isales">What players paid for tickets.</p></div>
+        <div class="fld"><label for="f-ipay">Payout on those tickets, percent</label><input id="f-ipay" name="ipay" type="number" inputmode="decimal" min="0" step="0.1" aria-describedby="h-ipay"><p class="hint" id="h-ipay">Printed on the deal's flare. Ohio deals usually pay 70% to 85%.</p></div>
+        <div class="fld"><label for="f-icost">What those tickets cost you</label><span class="money"><input id="f-icost" name="icost" type="number" inputmode="decimal" min="0" step="1" aria-describedby="h-icost"></span><p class="hint" id="h-icost">Your distributor's price for the tickets sold that session.</p></div>
+      </fieldset>
+      <fieldset class="tf">
+        <legend><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Costs each session</legend>
+        <div class="fld"><label for="f-rent">Rent</label><span class="money"><input id="f-rent" name="rent" type="number" inputmode="decimal" min="0" step="1" aria-describedby="h-rent"></span><p class="hint" id="h-rent">Leave at 0 if you own the hall.</p></div>
+        <div class="fld"><label for="f-supplies">Bingo paper and supplies</label><span class="money"><input id="f-supplies" name="supplies" type="number" inputmode="decimal" min="0" step="1" aria-describedby="h-supplies"></span><p class="hint" id="h-supplies">Paper, daubers, cards bought from your distributor.</p></div>
+        <div class="fld"><label for="f-security">Security</label><span class="money"><input id="f-security" name="security" type="number" inputmode="decimal" min="0" step="1"></span></div>
+        <div class="fld"><label for="f-ads">Advertising</label><span class="money"><input id="f-ads" name="ads" type="number" inputmode="decimal" min="0" step="1"></span></div>
+        <div class="fld"><label for="f-other">Other allowed expenses</label><span class="money"><input id="f-other" name="other" type="number" inputmode="decimal" min="0" step="1" aria-describedby="h-other"></span><p class="hint" id="h-other">Janitorial, equipment repair and other costs on the AG's list. Never pay workers from bingo money.</p></div>
+      </fieldset>
+      <fieldset class="tf">
+        <legend><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Monthly and yearly costs</legend>
+        <div class="fld"><label for="f-bank">Bank fees a month</label><span class="money"><input id="f-bank" name="bank" type="number" inputmode="decimal" min="0" step="1" aria-describedby="h-bank"></span><p class="hint" id="h-bank">Ohio requires a separate checking account for bingo.</p></div>
+        <div class="fld"><label for="f-monthly">Other monthly bingo costs</label><span class="money"><input id="f-monthly" name="monthly" type="number" inputmode="decimal" min="0" step="1" aria-describedby="h-monthly"></span><p class="hint" id="h-monthly">Equipment leases, software and similar.</p></div>
+        <div class="fld"><label for="f-license">License fees a year</label><span class="money"><input id="f-license" name="license" type="number" inputmode="decimal" min="0" step="1" aria-describedby="h-license"></span><p class="hint" id="h-license">Your Type I, II and III fees together.</p></div>
+        <div class="fld"><label for="f-annual">Other yearly costs</label><span class="money"><input id="f-annual" name="annual" type="number" inputmode="decimal" min="0" step="1" aria-describedby="h-annual"></span><p class="hint" id="h-annual">Insurance, accounting, equipment.</p></div>
+      </fieldset>
+      <div class="toolbar">
+        <button type="button" class="btn ghost" id="pc-reset">Use the sample hall</button>
+        <button type="button" class="btn ghost danger" id="pc-clear">Clear all</button>
+      </div>
+    </form>
+
+    <div class="panel sticky" role="region" aria-labelledby="reshead">
+      <h2 id="reshead">What is left for your cause</h2>
+      <div class="big3" id="pc-big"></div>
+      <div class="dollar" id="pc-bar"></div>
+      <ul class="flags" id="pc-flags"></ul>
+      <p class="sr" aria-live="polite" id="pc-live"></p>
+      <div class="toolbar noprint" role="group" aria-label="Save or share">
+        <button type="button" class="btn" id="pc-csv">Download my numbers</button>
+        <button type="button" class="btn ghost" id="pc-print">Print</button>
+        <button type="button" class="btn ghost" id="pc-link">Copy a link to these numbers</button>
+      </div>
+      <label class="sr" for="pc-share">Link to these numbers</label>
+      <input id="pc-share" class="noprint" type="text" readonly hidden style="width:100%;font:inherit;padding:8px;border:1px solid #8a8f98;border-radius:4px">
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="detailhead">
+  <h2 id="detailhead">The full picture</h2>
+  <div class="toolgrid">
+    <div class="panel" id="pc-table"></div>
+    <div class="panel" id="pc-whatif"></div>
+  </div>
+</section>
+
+<section class="noprint" aria-labelledby="howhead">
+  <h2 id="howhead">How the numbers work</h2>
+  <ul class="checklist">
+    <li><strong>Gross receipts</strong> are everything players pay: bingo paper plus instant tickets.</li>
+    <li><strong>Gross profit</strong> is gross receipts minus prizes paid.</li>
+    <li><strong>Net profit</strong> is gross profit minus the expenses Ohio allows (<a href="https://codes.ohio.gov/ohio-revised-code/section-2915.01">ORC 2915.01(GG)</a>). Net profit can only go to your charitable purpose. Nobody who runs the game can be paid (<a href="https://codes.ohio.gov/ohio-revised-code/section-2915.09">ORC 2915.09(D)</a>).</li>
+    <li><strong>Required distribution</strong> for veteran's, fraternal and sporting organizations: at least 25% of the first $330,000 of instant bingo net profit each calendar year and 50% of anything above (<a href="https://codes.ohio.gov/ohio-administrative-code/rule-109:1-4-21">OAC 109:1-4-21</a>). The calculator counts instant net profit as ticket sales minus prizes minus the cost of the tickets, bank fees and license fees.</li>
+    <li><strong>Limits checked:</strong> $6,000 in prizes a session, 3 sessions a week per organization, and the rent cap from <a href="https://codes.ohio.gov/ohio-revised-code/section-2915.09">ORC 2915.09(B)(1)</a>.</li>
+  </ul>
+  <p>Keep the real numbers on the AG's <a href="https://charitable.ohioago.gov/getattachment/7f1ca1e7-89ce-4b65-85c9-7d6dc9b25fe3/Daily-Sheet">Daily Sheet</a>, or let the free <a href="https://www.findbingo.org/halls/books/">bingo bookkeeping tool</a> do it. Next: <a href="/schedule.html">build your session schedule</a> or <a href="/policies.html">draft your policies</a>.</p>
+</section>
+</main>
+<footer>
+  <p class="footnav"><a href="https://www.findbingo.org/ohio/">Find a game</a> · <a href="/players.html">Players</a> · <a href="/halls.html">Halls</a> · <a href="/distributors.html">Distributors</a> · <a href="/causes.html">Causes</a> · <a href="/advocacy.html">Change the law</a> · <a href="/law.html">Ohio law</a></p>
+  <p><a href="/claim.html">Run a game? Claim your free listing or send a flyer</a></p>
+  <p><strong>Ohio Bingo</strong> is a program of Veteran Home Guardians, a 501(c)(3) nonprofit. EIN 33-4637180.</p>
+  <p>Giving Tuesday is December 1: <a href="https://www.zeffy.com/en-US/donation-form/giving-tuesday-no-veteran-left-isolated">give to Veteran Home Guardians</a>.</p>
+  <p>Marengo, Ohio · <a href="tel:6146236330">614-623-6330</a> · <a href="mailto:travis@vethomeguard.org">travis@vethomeguard.org</a></p>
+  <p>Free from Veteran Home Guardians. Results are estimates from the numbers you enter; your own books and the statute control. Questions about your license: Ohio Attorney General's Charitable Law Section, <a href="tel:8002820515">800-282-0515</a>.</p>
+  <p class="fine">We list and promote games; we do not conduct bingo. Charitable bingo in Ohio is licensed by the Ohio Attorney General. Nothing on this site is legal advice.</p>
+</footer>
+<script src="/site.js"></script>
+<script src="/profit.js"></script>
+</body>
+</html>

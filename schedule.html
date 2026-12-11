@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bingo Session Schedule and Game Program Builder | Ohio Bingo</title>
+<meta name="description" content="Free tool for Ohio charitable bingo halls: build a game program with start times and prize totals, print players&#39; and caller&#39;s sheets, and check your weekly sessions against Ohio limits.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ohio Bingo">
+<meta property="og:title" content="Session schedule and game program builder">
+<meta property="og:description" content="Free tool for Ohio charitable bingo halls: build a game program with start times and prize totals, print players&#39; and caller&#39;s sheets, and check your weekly sessions against Ohio limits.">
+<link rel="canonical" href="https://www.ohiobingo.org/schedule.html">
+<link rel="stylesheet" href="/site.css?v=7">
+<link rel="stylesheet" href="/hall-tools.css?v=1">
+<script src="/count.js" async></script><meta property="og:url" content="https://www.ohiobingo.org/schedule.html">
+<meta property="og:image" content="https://raw.githubusercontent.com/travisvought-byte/ohiobingo/main/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ohio Bingo: Find a game. Fill a hall. Fund a cause. ohiobingo.org">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="brandball" aria-hidden="true">B</span>Ohio Bingo <span class="by">by Veteran Home Guardians</span></a>
+  <nav aria-label="Main">
+    <a href="https://www.findbingo.org/ohio/">Find a Game</a>
+    <a href="/players.html">Players</a>
+    <a href="/halls.html" aria-current="page">Halls</a>
+    <a href="/distributors.html">Distributors</a>
+    <a href="/map.html">Map</a>
+    <a href="/law.html">Ohio Law</a>
+    <a href="/advocacy.html">Change the Law</a>
+    <a href="/contact.html">Contact</a>
+    <a class="btn small" href="/visit.html">Work with us</a>
+  </nav>
+</header>
+<main id="main">
+<nav class="crumbs noprint" aria-label="Breadcrumb"><ol><li><a href="/halls.html">For halls</a></li><li><a href="/tools.html">Free hall tools</a></li><li><span aria-current="page">Session schedule and game program builder</span></li></ol></nav>
+<section class="hero noprint">
+  <p class="eyebrow">Free hall tool</p>
+  <h1>Session schedule and game program builder</h1>
+  <p class="lead">Lay out a night of games, see when each one starts and what the prizes add up to, then print a program for players and a sheet for your caller. Plan your week of sessions too, with the Ohio limits checked as you go.</p>
+  <p class="fine">Everything you type stays in this browser. Nothing is sent to us or anyone else.</p>
+</section>
+
+<section aria-labelledby="parta">
+  <h2 id="parta"><svg class="h2ico" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg> Part A: Session game program</h2>
+  <div class="toolgrid">
+    <form id="sessform" class="panel" novalidate>
+      <fieldset class="tf">
+        <legend><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Session</legend>
+        <div class="fld wide"><label for="s-name">Session name</label><input id="s-name" name="name" type="text" placeholder="e.g. Friday Night Bingo"></div>
+        <div class="fld wide"><label for="s-org">Organization (optional)</label><input id="s-org" name="org" type="text" autocomplete="organization"></div>
+        <div class="fld wide"><label for="s-date">Date or day</label><input id="s-date" name="date" type="text" placeholder="e.g. Friday, January 8"></div>
+      </fieldset>
+      <fieldset class="tf">
+        <legend><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Times</legend>
+        <div class="fld"><label for="s-doors">Doors open</label><input id="s-doors" name="doors" type="time"></div>
+        <div class="fld"><label for="s-eb">Early birds start</label><input id="s-eb" name="eb" type="time"></div>
+        <div class="fld"><label for="s-main">Main session starts</label><input id="s-main" name="main" type="time"></div>
+        <div class="fld"><label for="s-ebcount">Early-bird games (the first games in the list)</label><input id="s-ebcount" name="ebCount" type="number" min="0" max="40" step="1" inputmode="numeric"></div>
+        <div class="fld"><label for="s-per">Minutes per game</label><input id="s-per" name="perGame" type="number" min="1" max="60" step="1" inputmode="numeric"></div>
+        <div class="fld"><label for="s-long">Minutes for a coverall or jackpot game</label><input id="s-long" name="longGame" type="number" min="1" max="90" step="1" inputmode="numeric"></div>
+        <div class="fld"><label for="s-breakafter">Break after game number</label><input id="s-breakafter" name="breakAfter" type="number" min="0" max="99" step="1" inputmode="numeric"><span class="hint">Use 0 for no break.</span></div>
+        <div class="fld"><label for="s-breakmin">Break length in minutes</label><input id="s-breakmin" name="breakMin" type="number" min="0" max="90" step="1" inputmode="numeric"></div>
+      </fieldset>
+    </form>
+
+    <div class="panel" role="region" aria-labelledby="checkhead">
+      <h3 id="checkhead">How this session checks out</h3>
+      <div class="big3" id="sbig"></div>
+      <ul class="flags" id="sflags"></ul>
+      <p class="sr" aria-live="polite" id="sstatus"></p>
+      <div class="toolbar" role="group" aria-label="Game program actions">
+        <button type="button" class="btn" id="pr-players">Print players' program</button>
+        <button type="button" class="btn ghost" id="pr-caller">Print caller's sheet</button>
+        <button type="button" class="btn ghost" id="dl-csv">Download CSV</button>
+        <button type="button" class="btn ghost" id="dl-word">Download Word</button>
+        <button type="button" class="btn ghost danger" id="reset-a">Reset to sample program</button>
+      </div>
+      <p class="fine">The sample program and its prizes are a starting point. Set your own.</p>
+    </div>
+  </div>
+
+  <div class="panel" role="region" aria-labelledby="gameshead">
+    <h3 id="gameshead">Games</h3>
+    <p class="fine">Each game gets its number from its place in the list. Use the arrow buttons to move a game.</p>
+    <div class="tablewrap">
+      <table class="rowtable stack" id="gametable">
+        <caption class="sr">Games in this session, in playing order</caption>
+        <thead><tr><th scope="col">Game</th><th scope="col">Name or notes</th><th scope="col">Pattern</th><th scope="col">Paper or card</th><th scope="col">Prize ($)</th><th scope="col">Type</th><th scope="col">Move or remove</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="addrow"><button type="button" class="btn ghost" id="add-game">Add a game</button></p>
+  </div>
+
+  <h3 class="noprint">Preview</h3>
+  <div class="outsheet" id="playersheet" role="region" aria-label="Players' program preview"></div>
+  <div class="outsheet" id="callersheet" role="region" aria-label="Caller's sheet preview"></div>
+</section>
+
+<section aria-labelledby="partb">
+  <h2 id="partb"><svg class="h2ico" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h3M14 13h3M7 17h3"/></svg> Part B: Weekly calendar</h2>
+  <p>List every session in a normal week. If other organizations use the same hall, add their sessions too, so the nine-per-premises limit is checked. A schedule that repeats every week has the same count in any seven days as it does in one week.</p>
+  <div class="panel" role="region" aria-labelledby="weekhead">
+    <h3 id="weekhead">Sessions this week</h3>
+    <div class="tablewrap">
+      <table class="rowtable stack" id="weektable">
+        <caption class="sr">Sessions in a normal week</caption>
+        <thead><tr><th scope="col">Day</th><th scope="col">Start</th><th scope="col">End</th><th scope="col">Premises</th><th scope="col">Organization</th><th scope="col">Remove</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="addrow"><button type="button" class="btn ghost" id="add-session">Add a session</button></p>
+    <ul class="flags" id="wflags"></ul>
+    <p class="sr" aria-live="polite" id="wstatus"></p>
+    <div class="toolbar" role="group" aria-label="Weekly calendar actions">
+      <button type="button" class="btn ghost" id="dl-week">Download CSV</button>
+      <button type="button" class="btn ghost" id="pr-week">Print the week</button>
+    </div>
+  </div>
+  <div class="outsheet" id="weekgrid" role="region" aria-label="Week at a glance"></div>
+</section>
+
+<section class="noprint">
+  <h2>The Ohio limits this tool checks</h2>
+  <ul class="checklist">
+    <li><strong>$6,000 in prizes per session.</strong> Traditional bingo prizes at one session may not total more than $6,000. <a href="https://codes.ohio.gov/ohio-revised-code/section-2915.09">ORC 2915.09(C)(5)</a></li>
+    <li><strong>Five hours.</strong> A session runs no more than five continuous hours. Instant bingo sales may run up to two hours before and after. <a href="https://codes.ohio.gov/ohio-revised-code/section-2915.01">ORC 2915.01(S)</a></li>
+    <li><strong>Not between 2 a.m. and 10 a.m.</strong> <a href="https://codes.ohio.gov/ohio-revised-code/section-2915.09">ORC 2915.09(C)(6)</a></li>
+    <li><strong>Three sessions in seven days</strong> for each organization. <a href="https://codes.ohio.gov/ohio-revised-code/section-2915.09">ORC 2915.09(C)(4)</a></li>
+    <li><strong>Nine sessions per premises</strong> in a calendar week, all organizations together. <a href="https://codes.ohio.gov/ohio-revised-code/section-2915.09">ORC 2915.09(B)(1)</a></li>
+  </ul>
+  <p>Need written rules for your volunteers and money? Try the <a href="/policies.html">policy and procedure drafter</a>.</p>
+</section>
+</main>
+<footer>
+  <p class="footnav"><a href="https://www.findbingo.org/ohio/">Find a game</a> · <a href="/players.html">Players</a> · <a href="/halls.html">Halls</a> · <a href="/distributors.html">Distributors</a> · <a href="/causes.html">Causes</a> · <a href="/advocacy.html">Change the law</a> · <a href="/law.html">Ohio law</a></p>
+  <p><a href="/claim.html">Run a game? Claim your free listing or send a flyer</a></p>
+  <p><strong>Ohio Bingo</strong> is a program of Veteran Home Guardians, a 501(c)(3) nonprofit. EIN 33-4637180.</p>
+  <p>Giving Tuesday is December 1: <a href="https://www.zeffy.com/en-US/donation-form/giving-tuesday-no-veteran-left-isolated">give to Veteran Home Guardians</a>.</p>
+  <p>Marengo, Ohio · <a href="tel:6146236330">614-623-6330</a> · <a href="mailto:travis@vethomeguard.org">travis@vethomeguard.org</a></p>
+  <p>Free from Veteran Home Guardians. Drafts are a starting point for your board; the statute controls. Questions about your license: Ohio Attorney General's Charitable Law Section, <a href="tel:8002820515">800-282-0515</a>.</p>
+  <p class="fine">We list and promote games; we do not conduct bingo. Charitable bingo in Ohio is licensed by the Ohio Attorney General. Nothing on this site is legal advice.</p>
+</footer>
+<script src="/site.js"></script>
+<script src="/schedule.js"></script>
+</body>
+</html>
