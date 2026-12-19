@@ -10,7 +10,7 @@
 <meta property="og:title" content="Ohio Bingo: find a game near you">
 <meta property="og:description" content="Free: find Ohio bingo games by ZIP code, day and time. Free listings and promotion help for halls. Resources for players, halls and distributors.">
 <link rel="canonical" href="https://www.ohiobingo.org/">
-<link rel="stylesheet" href="/site.css?v=7">
+<link rel="stylesheet" href="/site.css?v=8">
 <script src="/count.js" async></script><meta property="og:url" content="https://www.ohiobingo.org/">
 <meta property="og:image" content="https://raw.githubusercontent.com/travisvought-byte/ohiobingo/main/assets/share.png">
 <meta property="og:image:width" content="1200">
@@ -47,11 +47,33 @@
       <input type="hidden" name="radius" value="25">
       <button class="btn" type="submit">Find bingo</button>
     </div>
-    <p class="help">Free. No sign-up. You will see the games within 25 miles of you.</p>
+    <div class="zipday">
+      <label for="day">Which day? <span>(optional)</span></label>
+      <select id="day" name="day">
+        <option value="">Any day</option>
+        <option value="today">Today</option>
+        <option value="tomorrow">Tomorrow</option>
+        <option value="weekend">This weekend</option>
+        <option value="1">Monday</option>
+        <option value="2">Tuesday</option>
+        <option value="3">Wednesday</option>
+        <option value="4">Thursday</option>
+        <option value="5">Friday</option>
+        <option value="6">Saturday</option>
+        <option value="0">Sunday</option>
+      </select>
+    </div>
+    <p class="help">Free. No sign-up. The closest games within 25 miles come first, on Find Bingo, our sister site.</p>
   </form>
+  <div class="quick" role="group" aria-label="Jump to bingo by day">
+    <span class="quicklabel">Or jump straight to:</span>
+    <a href="https://www.findbingo.org/ohio/?kind=bingo&amp;day=today#count"><svg class="qico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Bingo today</a>
+    <a href="https://www.findbingo.org/ohio/?kind=bingo&amp;day=tomorrow#count"><svg class="qico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Bingo tomorrow</a>
+    <a href="https://www.findbingo.org/ohio/?kind=bingo&amp;day=weekend#count"><svg class="qico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M14 14h4v4h-4z"/></svg>This weekend</a>
+  </div>
   <p class="actions">
-    <a class="btn ghost xl" href="https://www.findbingo.org/ohio/">Search by day or time</a>
-    <a class="btn ghost xl" href="/map.html">Browse the map</a>
+    <a class="btn ghost xl" href="/map.html">Browse the map by county</a>
+    <a class="btn ghost xl" href="https://www.findbingo.org/how-to-play-bingo/">New to bingo? How it works</a>
   </p>
 </section>
 
@@ -119,7 +141,8 @@
   <p class="footnav"><a href="https://www.findbingo.org/ohio/">Find a game</a> · <a href="/players.html">Players</a> · <a href="/halls.html">Halls</a> · <a href="/distributors.html">Distributors</a> · <a href="/causes.html">Causes</a> · <a href="/advocacy.html">Change the law</a> · <a href="/law.html">Ohio law</a></p>
   <p><a href="/claim.html">Run a game? Claim your free listing or send a flyer</a></p>
   <p><strong>Ohio Bingo</strong> is a program of Veteran Home Guardians, a 501(c)(3) nonprofit. EIN 33-4637180.</p>
-  <p>Giving Tuesday is December 1: <a href="https://www.zeffy.com/en-US/donation-form/giving-tuesday-no-veteran-left-isolated">give to Veteran Home Guardians</a>.</p>
+  <p>Support Veteran Home Guardians: <a href="https://www.vethomeguard.org/donate.html">donate</a>.</p>
+  <p class="related">More free guides: <a href="https://www.findbingo.org/">Find Bingo</a> (bingo in every state) · <a href="https://guide.vethomeguard.org/">Veteran Resource Guide</a> (veterans and families) · <a href="https://mobilitytalk.org/">Mobility Talk</a> (disability and mobility help) · <a href="https://www.yogamomtalk.com/">Yoga Mom Talk</a> (moms and families) · <a href="https://afromaps.org/">Afromaps</a> (Black communities) · <a href="https://ninas-map.com/">Nina&#39;s Map</a> (Native and Indigenous people) · <a href="https://earthrules.org/">Earth Rules</a> (everyday adult know-how) · <a href="https://travisvought.com/">All guides</a></p>
   <p>Marengo, Ohio · <a href="tel:6146236330">614-623-6330</a> · <a href="mailto:travis@vethomeguard.org">travis@vethomeguard.org</a></p>
   <p class="fine">We list and promote games; we do not conduct bingo. Charitable bingo in Ohio is licensed by the Ohio Attorney General. Nothing on this site is legal advice.</p>
 </footer>

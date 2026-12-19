@@ -290,3 +290,18 @@ svg.ico { width: 1.35em; height: 1.35em; vertical-align: -0.28em; margin-right: 
   .flow li, .tree .node, .iconlist li { break-inside: avoid; }
 }
 .withico span, .flow li span, .flow li strong, .tree .node span, .iconlist li { min-width: 0; overflow-wrap: anywhere; }
+
+/* v8 (Dec 19, 2026): day choice in the ZIP box and quick day links into Find Bingo. */
+.zipday { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 14px 0 0; }
+.zipfind .zipday label { display: inline; font-size: 1.05rem; margin: 0; }
+.zipday label span { font-weight: 400; color: var(--muted); }
+.zipday select { font: inherit; font-size: 1.1rem; min-height: 48px; padding: 8px 12px; border: 2px solid #5b6672; border-radius: 6px; background: #fff; color: var(--ink); flex: 1 1 180px; max-width: 280px; }
+.zipday select:focus-visible, .zipfind input[type=text]:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.quick { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 18px; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 1rem; }
+.quick .quicklabel { color: var(--muted); font-weight: 600; }
+.quick a { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 16px; border: 2px solid var(--navy); border-radius: 999px; background: #fff; color: var(--navy); font-weight: 700; text-decoration: none; }
+.quick a:hover { background: #e9eef4; }
+.quick a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.qico { width: 20px; height: 20px; flex: none; }
+footer .related { max-width: 900px; margin-left: auto; margin-right: auto; }
+@media (max-width: 640px) { .zipday select { max-width: none; } .quick a { flex: 1 1 140px; justify-content: center; } }
