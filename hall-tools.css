@@ -127,3 +127,11 @@ button.btn { cursor: pointer; }
   .doc .blank { background: none; }
 }
 .h2ico { width: 28px; height: 28px; vertical-align: -4px; color: var(--navy); }
+
+/* Dec 26, 2026: tap targets of at least 44px on phones. */
+.fld input, .fld select, .rowtable input, .rowtable select { min-height: 44px; }
+.rowtable button { min-height: 44px; }
+.rowtable .icobtn { min-width: 44px; min-height: 44px; }
+nav.crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+.chk { min-height: 44px; align-items: center; }
+.chk input { width: 22px; height: 22px; margin-top: 0; flex: none; }
