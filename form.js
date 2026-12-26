@@ -22,35 +22,37 @@ function fieldHtml(f) {
   var req = f.required ? " <span aria-hidden=\"true\">*</span>" : "";
   var html = "<div class=\"field\" data-target=\"" + esc(f.target) + "\">";
   var help = plain(f.description) || (f.control === "file" ? plain(f.explanationText) : "");
+  // Tie the help line and the error line to the field, so a screen reader reads them with it.
+  var desc = " aria-describedby=\"" + (help ? id + "-help " : "") + id + "-err\"";
   if (f.control === "checkboxGroup" || f.control === "tags" || f.control === "radio") {
     var type = f.control === "radio" ? "radio" : "checkbox";
-    html += "<fieldset><legend>" + esc(f.label) + req + "</legend>";
+    html += "<fieldset" + desc + "><legend>" + esc(f.label) + req + "</legend>";
     (f.choices || []).forEach(function (c, i) {
       html += "<label class=\"choice\"><input type=\"" + type + "\" name=\"" + esc(f.target) + "\" value=\"" + esc(c.value) + "\" id=\"" + id + "-" + i + "\"> " + esc(c.label) + "</label>";
     });
     html += "</fieldset>";
   } else if (f.control === "select") {
     html += "<label for=\"" + id + "\">" + esc(f.label) + req + "</label>";
-    html += "<select id=\"" + id + "\" name=\"" + esc(f.target) + "\"><option value=\"\">Choose one</option>";
+    html += "<select id=\"" + id + "\" name=\"" + esc(f.target) + "\"" + desc + "><option value=\"\">Choose one</option>";
     (f.choices || []).forEach(function (c) { html += "<option value=\"" + esc(c.value) + "\">" + esc(c.label) + "</option>"; });
     if (f.otherOption) html += "<option value=\"" + OTHER + "\">" + esc(f.otherOption.label || "Other") + "</option>";
     html += "</select>";
     if (f.otherOption) html += "<input type=\"text\" data-other=\"" + esc(f.target) + "\" aria-label=\"" + esc(f.label) + ", other\" placeholder=\"Please tell us\" hidden>";
   } else if (f.control === "textarea") {
     html += "<label for=\"" + id + "\">" + esc(f.label) + req + "</label>";
-    html += "<textarea id=\"" + id + "\" name=\"" + esc(f.target) + "\" rows=\"4\"></textarea>";
+    html += "<textarea id=\"" + id + "\" name=\"" + esc(f.target) + "\" rows=\"4\"" + desc + "></textarea>";
   } else if (f.control === "file" || f.control === "signature") {
     var v = f.validation || {};
     html += "<label for=\"" + id + "\">" + esc(f.label) + req + "</label>";
-    html += "<input type=\"file\" id=\"" + id + "\" name=\"" + esc(f.target) + "\"" + (v.accept ? " accept=\"" + esc(v.accept) + "\"" : "") + (v.fileLimit > 1 ? " multiple" : "") + ">";
+    html += "<input type=\"file\" id=\"" + id + "\" name=\"" + esc(f.target) + "\"" + desc + (v.accept ? " accept=\"" + esc(v.accept) + "\"" : "") + (v.fileLimit > 1 ? " multiple" : "") + ">";
   } else if (f.control === "checkbox") {
-    html += "<label class=\"choice\"><input type=\"checkbox\" id=\"" + id + "\" name=\"" + esc(f.target) + "\"> " + esc(f.label) + req + "</label>";
+    html += "<label class=\"choice\"><input type=\"checkbox\" id=\"" + id + "\" name=\"" + esc(f.target) + "\"" + desc + "> " + esc(f.label) + req + "</label>";
   } else {
     html += "<label for=\"" + id + "\">" + esc(f.label) + req + "</label>";
-    html += "<input type=\"" + inputType(f.control) + "\" id=\"" + id + "\" name=\"" + esc(f.target) + "\"" + (f.control === "phone" ? " autocomplete=\"tel\" inputmode=\"tel\"" : "") + (f.control === "email" ? " autocomplete=\"email\"" : "") + ">";
+    html += "<input type=\"" + inputType(f.control) + "\" id=\"" + id + "\" name=\"" + esc(f.target) + "\"" + desc + (f.control === "phone" ? " autocomplete=\"tel\" inputmode=\"tel\"" : "") + (f.control === "email" ? " autocomplete=\"email\"" : "") + ">";
   }
-  if (help) html += "<p class=\"help\">" + esc(help) + "</p>";
-  html += "<p class=\"err\" role=\"alert\" hidden></p></div>";
+  if (help) html += "<p class=\"help\" id=\"" + id + "-help\">" + esc(help) + "</p>";
+  html += "<p class=\"err\" id=\"" + id + "-err\" role=\"alert\" hidden></p></div>";
   return html;
 }
 

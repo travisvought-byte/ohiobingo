@@ -305,3 +305,33 @@ svg.ico { width: 1.35em; height: 1.35em; vertical-align: -0.28em; margin-right: 
 .qico { width: 20px; height: 20px; flex: none; }
 footer .related { max-width: 900px; margin-left: auto; margin-right: auto; }
 @media (max-width: 640px) { .zipday select { max-width: none; } .quick a { flex: 1 1 140px; justify-content: center; } }
+
+/* v9 (Dec 26, 2026): phones. A one-row menu so the ZIP box shows in the first screen, no sideways overflow at 360px,
+   and tap targets of at least 44px. */
+main { overflow-wrap: break-word; }
+.btn { min-height: 44px; }
+.cards { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
+.cards.two { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+.doors { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
+.iconlist, .tree ul { grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); }
+.statband { grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); }
+@media (max-width: 640px) {
+  main { padding: 0 16px 40px; }
+  .goal, .offer { padding: 24px 18px 18px; }
+  .top { padding: 10px 0 0; gap: 2px; }
+  .top .brand { margin: 0 16px; flex-wrap: wrap; row-gap: 0; }
+  /* The main menu becomes one row that scrolls sideways; the fade at the right edge shows there is more. */
+  .top nav { flex-wrap: nowrap; width: 100%; overflow-x: auto; gap: 0 2px; padding: 5px 44px 6px 8px;
+    scrollbar-width: thin; scrollbar-color: #5b6f88 transparent;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+  .top nav a { flex: none; white-space: nowrap; }
+  .top nav a.btn.small { margin-left: 4px; }
+  /* Home page: the ZIP box and its button in the first screen of a phone. */
+  .hero.big { padding-top: 18px; }
+  .hero.big .eyebrow { display: none; }
+  .hero.big h1 { font-size: 1.9rem; margin-bottom: 12px; }
+  .hero.big .lead { font-size: 1.05rem; margin-bottom: 16px; }
+  .zipfind label { font-size: 1.15rem; margin-bottom: 10px; }
+}
+@media (forced-colors: active) { .top nav { -webkit-mask-image: none; mask-image: none; } }
